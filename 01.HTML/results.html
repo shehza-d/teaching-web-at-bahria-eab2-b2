@@ -1,0 +1,3515 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>EAB Batch 2 · HTML Assignment 1 Results</title>
+		<style>
+			:root {
+				font-family:
+					system-ui,
+					-apple-system,
+					Segoe UI,
+					sans-serif;
+				color: #17342c;
+				background: #f3f7f4;
+				line-height: 1.6;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+			}
+			main {
+				max-width: 1040px;
+				margin: auto;
+				padding: 42px 22px;
+			}
+			header {
+				padding-bottom: 22px;
+			}
+			.eyebrow {
+				font-size: 0.78rem;
+				font-weight: 750;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: #386b59;
+			}
+			h1 {
+				font-size: clamp(1.9rem, 5vw, 3rem);
+				letter-spacing: -0.045em;
+				line-height: 1.12;
+				margin: 12px 0;
+			}
+			header p {
+				color: #476354;
+				max-width: 720px;
+			}
+			.meta {
+				font-size: 0.9rem;
+			}
+			.stats {
+				display: flex;
+				gap: 14px;
+				flex-wrap: wrap;
+				margin: 22px 0;
+			}
+			.stat {
+				flex: 1;
+				min-width: 125px;
+				background: #e3eee7;
+				border-radius: 12px;
+				padding: 16px;
+			}
+			.stat strong {
+				display: block;
+				font-size: 1.6rem;
+			}
+			.stat span {
+				font-size: 0.85rem;
+			}
+			.notice {
+				background: white;
+				border-left: 4px solid #35705b;
+				padding: 14px 18px;
+				border-radius: 6px;
+			}
+			.toolbar {
+				display: flex;
+				gap: 12px;
+				align-items: end;
+				flex-wrap: wrap;
+				margin: 26px 0 12px;
+			}
+			.search {
+				flex: 1;
+				min-width: 220px;
+			}
+			label {
+				display: block;
+				font-size: 0.83rem;
+				font-weight: 650;
+				margin-bottom: 6px;
+			}
+			input,
+			select,
+			button {
+				font: inherit;
+				color: inherit;
+				background: white;
+				border: 1px solid #a7beb0;
+				padding: 10px 12px;
+				border-radius: 8px;
+				min-height: 46px;
+			}
+			input {
+				width: 100%;
+			}
+			button {
+				cursor: pointer;
+			}
+			input:focus-visible,
+			select:focus-visible,
+			button:focus-visible,
+			summary:focus-visible {
+				outline: 3px solid #4d9477;
+				outline-offset: 3px;
+			}
+			#count {
+				font-size: 0.85rem;
+				color: #506b5d;
+			}
+			.student {
+				background: white;
+				border: 1px solid #d8e5dc;
+				border-radius: 14px;
+				margin: 14px 0;
+				padding: 22px;
+			}
+			.row {
+				display: flex;
+				justify-content: space-between;
+				gap: 15px;
+				align-items: center;
+			}
+			.student h2 {
+				font-size: 1.15rem;
+				margin: 0;
+				overflow-wrap: anywhere;
+				text-transform: capitalize;
+			}
+			.score {
+				font-size: 1.9rem;
+				font-weight: 750;
+				white-space: nowrap;
+				color: #205941;
+			}
+			.score small {
+				font-size: 0.85rem;
+				font-weight: 500;
+				margin-left: 3px;
+				color: #526d5e;
+			}
+			.student p {
+				color: #4a6155;
+				margin: 10px 0 15px;
+				font-size: 0.95rem;
+			}
+			summary {
+				cursor: pointer;
+				font-size: 0.85rem;
+				font-weight: 650;
+				color: #28654e;
+			}
+			table {
+				border-collapse: collapse;
+				width: 100%;
+				margin-top: 14px;
+				font-size: 0.85rem;
+			}
+			th,
+			td {
+				text-align: left;
+				padding: 7px;
+				border-bottom: 1px solid #e3ece6;
+			}
+			th[scope="row"] {
+				font-weight: 500;
+			}
+			td:last-child,
+			th:last-child {
+				text-align: right;
+			}
+			tfoot {
+				font-weight: bold;
+			}
+			footer {
+				margin-top: 30px;
+				font-size: 0.83rem;
+				color: #526b5e;
+			}
+			.sr-only {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip: rect(0, 0, 0, 0);
+			}
+			[hidden] {
+				display: none !important;
+			}
+			@media (max-width: 500px) {
+				main {
+					padding: 24px 15px;
+				}
+				.student {
+					padding: 16px;
+				}
+				.stat {
+					min-width: 110px;
+				}
+				select {
+					max-width: 100%;
+				}
+			}
+			@media print {
+				body {
+					background: white;
+				}
+				main {
+					max-width: none;
+					padding: 0;
+				}
+				.toolbar,
+				#count,
+				.notice,
+				summary {
+					display: none;
+				}
+				.student {
+					break-inside: avoid;
+					padding: 12px;
+					margin: 8px 0;
+				}
+				header {
+					padding-bottom: 0;
+				}
+				.stats {
+					margin: 10px 0;
+				}
+				.student p {
+					margin-bottom: 0;
+				}
+				h1 {
+					font-size: 24pt;
+				}
+				footer {
+					margin-top: 15px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<header>
+				<div class="eyebrow">Bahria College · EAB Batch 2</div>
+				<h1>HTML Assignment 1<br />Class results</h1>
+				<p>
+					Keep practicing: clear structure and the right HTML elements
+					make a working page.
+				</p>
+				<div class="meta">
+					Assessed 29 November 2026 · Scores out of 100
+				</div>
+			</header>
+			<section class="stats" aria-label="Class summary">
+				<div class="stat">
+					<strong>35</strong><span>Total Submissions</span>
+				</div>
+				<div class="stat">
+					<strong>62.0</strong><span>Class average / 100</span>
+				</div>
+				<div class="stat">
+					<strong>5</strong><span>Formatting marks</span>
+				</div>
+			</section>
+			<aside class="notice">
+				<strong>How this was marked</strong><br />HTML requirements: 95
+				marks · Code formatting: 5 marks. Spelling and capitalization
+				are ignored. Working controls and links earn more credit than
+				placeholder text or incorrect input types.
+			</aside>
+			<div class="toolbar">
+				<div class="search">
+					<label for="search">Find your name</label
+					><input
+						id="search"
+						type="search"
+						placeholder="Type a student name…"
+						autocomplete="off"
+					/>
+				</div>
+				<div>
+					<label for="sort">Sort results</label
+					><select id="sort">
+						<option value="name">Name: A–Z</option>
+						<option value="high">Score: high to low</option>
+						<option value="low">Score: low to high</option>
+					</select>
+				</div>
+				<button id="print" type="button">Print / save PDF</button>
+			</div>
+			<p id="count" role="status" aria-live="polite">
+				Showing 35 students
+			</p>
+			<noscript
+				><p>
+					All results are listed below. Search and sorting require
+					JavaScript.
+				</p></noscript
+			>
+			<section id="results" aria-label="Student results">
+				<article
+					class="student"
+					data-name="Abdul Hadi Rashid"
+					data-score="33"
+				>
+					<div class="row">
+						<h2>Abdul Hadi Rashid</h2>
+						<div class="score" aria-label="33 out of 100">
+							33<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Several malformed attributes turn the intended controls
+						into plain text inputs; rebuild the form controls and
+						both lists with li elements.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Abdul Hadi Rashid
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>7 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>1 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>1 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>2 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>1 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>2 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>1 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>0 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>1 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>2 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>33 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Abdul Mannan"
+					data-score="41"
+				>
+					<div class="row">
+						<h2>Abdul Mannan</h2>
+						<div class="score" aria-label="41 out of 100">
+							41<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Add the reason textarea, Register button and contact
+						section; put list items inside li elements and group the
+						gender radios.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Abdul Mannan
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>4 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>4 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>5 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>4 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>2 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>6 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>0 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>0 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>2 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>41 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article class="student" data-name="Abdul Moiz" data-score="89">
+					<div class="row">
+						<h2>Abdul Moiz</h2>
+						<div class="score" aria-label="89 out of 100">
+							89<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Most required elements are present. Write placeholder as
+						one attribute, correct the form heading level, and
+						finish link destinations and required validation.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Abdul Moiz
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>11 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>5 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>6 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>4 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>89 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Abdur Rehman Shah"
+					data-score="63"
+				>
+					<div class="row">
+						<h2>Abdur Rehman Shah</h2>
+						<div class="score" aria-label="63 out of 100">
+							63<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Replace the hr-separated course and application text
+						with real ul / ol lists. Add visible navigation and an
+						Email Us link.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Abdur Rehman Shah
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>9 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>0 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>1 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>6 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>1 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>63 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Ahmer Farooq"
+					data-score="34"
+				>
+					<div class="row">
+						<h2>Ahmer Farooq</h2>
+						<div class="score" aria-label="34 out of 100">
+							34<small>/100</small>
+						</div>
+					</div>
+					<p>
+						The two lists show good progress. Complete the
+						registration form and contact section, and label the
+						navigation links for this page.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Ahmer Farooq
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>3 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>2 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>5 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>9 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>2 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>0 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>0 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>0 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>34 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Ali Hussain"
+					data-score="67"
+				>
+					<div class="row">
+						<h2>Ali Hussain</h2>
+						<div class="score" aria-label="67 out of 100">
+							67<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Add a proper reason prompt, Register button and contact
+						section. Use email validation and a shared radio name;
+						reduce oversized and repeated headings.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Ali Hussain
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>7 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>4 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>4 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>6 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>0 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>0 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>67 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article class="student" data-name="Azan Tari" data-score="13">
+					<div class="row">
+						<h2>Azan Tari</h2>
+						<div class="score" aria-label="13 out of 100">
+							13<small>/100</small>
+						</div>
+					</div>
+					<p>
+						The page is incomplete. Finish both lists, the
+						registration form and contact section; close headings
+						correctly.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Azan Tari
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>2 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>0 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>5 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>0 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>0 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>0 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>0 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>2 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>13 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Faraan Sohail"
+					data-score="85"
+				>
+					<div class="row">
+						<h2>Faraan Sohail</h2>
+						<div class="score" aria-label="85 out of 100">
+							85<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Well structured overall. Replace the name link with
+						Courses / Registration, use type=email, and make the
+						textarea prompt clearly ask why the student wants to
+						join.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Faraan Sohail
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>12 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>1 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>6 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>5 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>85 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Hanzala Suleman"
+					data-score="62"
+				>
+					<div class="row">
+						<h2>Hanzala Suleman</h2>
+						<div class="score" aria-label="62 out of 100">
+							62<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Use li elements and meaningful course / application
+						text, group radio buttons, and replace the address
+						prompt with the requested joining question.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Hanzala Suleman
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>9 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>2 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>3 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>3 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>6 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>4 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>6 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>62 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Hasnain Altaf"
+					data-score="64"
+				>
+					<div class="row">
+						<h2>Hasnain Altaf</h2>
+						<div class="score" aria-label="64 out of 100">
+							64<small>/100</small>
+						</div>
+					</div>
+					<p>
+						List text is present but needs li elements inside one ul
+						and one ol. Fix email type and group the gender radios.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Hasnain Altaf
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>8 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>2 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>5 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>6 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>4 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>6 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>64 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Hassan Rashid"
+					data-score="69"
+				>
+					<div class="row">
+						<h2>Hassan Rashid</h2>
+						<div class="score" aria-label="69 out of 100">
+							69<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Use textarea and checkbox elements instead of invented
+						input types. Add the missing section headings and
+						correct the page links.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Hassan Rashid
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>7 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>2 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>5 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>9 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>9 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>2 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>0 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>1 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>4 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>69 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Hassan Rizwan"
+					data-score="44"
+				>
+					<div class="row">
+						<h2>Hassan Rizwan</h2>
+						<div class="score" aria-label="44 out of 100">
+							44<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Both lists are present. Replace the extra date / time
+						fields with the requested email, gender, reason, terms
+						and submit controls; fix herf to href.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Hassan Rizwan
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>10 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>1 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>4 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>3 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>0 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>0 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>2 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>4 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>44 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Hassan Sajawal"
+					data-score="28"
+				>
+					<div class="row">
+						<h2>Hassan Sajawal</h2>
+						<div class="score" aria-label="28 out of 100">
+							28<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Application steps are present. Complete the unfinished
+						input / form, add contact details, and use li elements
+						for the courses.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Hassan Sajawal
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>4 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>0 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>2 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>0 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>0 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>0 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>2 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>28 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Huzaifa Khan"
+					data-score="59"
+				>
+					<div class="row">
+						<h2>Huzaifa Khan</h2>
+						<div class="score" aria-label="59 out of 100">
+							59<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Typed O symbols are not radio buttons or checkboxes.
+						Replace invented input types with actual radio,
+						checkbox, textarea and submit controls.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Huzaifa Khan
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>10 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>4 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>5 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>4 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>4 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>1 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>3 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>1 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>1 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>59 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Huzaifa Saleem"
+					data-score="27"
+				>
+					<div class="row">
+						<h2>Huzaifa Saleem</h2>
+						<div class="score" aria-label="27 out of 100">
+							27<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Use the assignment course / application content and list
+						types; replace the extra personal fields with the
+						requested controls and add contact information.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Huzaifa Saleem
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>3 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>1 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>4 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>4 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>4 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>1 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>0 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>0 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>0 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>2 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>27 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article class="student" data-name="M Baseer" data-score="39">
+					<div class="row">
+						<h2>M Baseer</h2>
+						<div class="score" aria-label="39 out of 100">
+							39<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Complete the course list and remaining form controls.
+						Repair list boundaries, placeholder syntax and the
+						gender radio names.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for M Baseer
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>5 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>2 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>0 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>8 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>4 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>2 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>0 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>0 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>0 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>2 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>39 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="M Bilal Rahmatullah"
+					data-score="82"
+				>
+					<div class="row">
+						<h2>M Bilal Rahmatullah</h2>
+						<div class="score" aria-label="82 out of 100">
+							82<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Most controls are present. Use consistent section
+						headings, add missing dividers, use type=email, and
+						finish navigation / email links.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for M Bilal Rahmatullah
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>7 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>2 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>6 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>82 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article class="student" data-name="M Jawad" data-score="30">
+					<div class="row">
+						<h2>M Jawad</h2>
+						<div class="score" aria-label="30 out of 100">
+							30<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Use courses and application steps instead of fruit
+						lists. Build one registration form with all requested
+						controls rather than separate date / time forms.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for M Jawad
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>8 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>1 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>4 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>3 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>0 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>0 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>30 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="M Noman Bashir"
+					data-score="49"
+				>
+					<div class="row">
+						<h2>M Noman Bashir</h2>
+						<div class="score" aria-label="49 out of 100">
+							49<small>/100</small>
+						</div>
+					</div>
+					<p>
+						The name input is written as paragraph text. Add a real
+						name input, radio pair, textarea, checkbox and contact
+						section; repair the course list opening tag.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for M Noman Bashir
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>4 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>2 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>8 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>2 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>1 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>0 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>0 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>0 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>49 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="M. Ayyan Khan"
+					data-score="89"
+				>
+					<div class="row">
+						<h2>M. Ayyan Khan</h2>
+						<div class="score" aria-label="89 out of 100">
+							89<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Most requirements are present. Put textarea attributes
+						in its opening tag, move the divider outside the ordered
+						list, and tidy the extra blank lines.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for M. Ayyan Khan
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>11 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>5 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>89 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article class="student" data-name="Muaaz" data-score="71">
+					<div class="row">
+						<h2>Muaaz</h2>
+						<div class="score" aria-label="71 out of 100">
+							71<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Add navigation, dividers and a form wrapper. Fix heading
+						boundaries, use email validation, and make the contact
+						link visible and functional.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Muaaz
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>3 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>0 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>5 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>1 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>71 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Mubeen Imran"
+					data-score="84"
+				>
+					<div class="row">
+						<h2>Mubeen Imran</h2>
+						<div class="score" aria-label="84 out of 100">
+							84<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Repair the opening h1 tag, use consistent section
+						heading levels, and give the navigation and Email Us
+						links working destinations.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Mubeen Imran
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>8 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>4 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>2 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>84 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Muhammad Taha"
+					data-score="67"
+				>
+					<div class="row">
+						<h2>Muhammad Taha</h2>
+						<div class="score" aria-label="67 out of 100">
+							67<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Use a real textarea and Register button, group gender
+						radios, and add a form wrapper, dividers and working
+						links.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Muhammad Taha
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>4 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>4 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>5 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>6 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>3 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>1 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>67 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Naalain Abbas"
+					data-score="82"
+				>
+					<div class="row">
+						<h2>Naalain Abbas</h2>
+						<div class="score" aria-label="82 out of 100">
+							82<small>/100</small>
+						</div>
+					</div>
+					<p>
+						The main controls are present. Add a form wrapper, use
+						email validation, simplify repeated / oversized
+						headings, and use working page / mailto links.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Naalain Abbas
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>8 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>4 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>4 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>4 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>82 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article class="student" data-name="Noman" data-score="65">
+					<div class="row">
+						<h2>Noman</h2>
+						<div class="score" aria-label="65 out of 100">
+							65<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Wrap courses in ul and application steps in ol with li
+						children. Use a paragraph for the welcome text and
+						correct name placeholder / email validation.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Noman
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>7 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>4 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>2 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>8 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>4 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>6 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>65 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Noor Muhammad"
+					data-score="72"
+				>
+					<div class="row">
+						<h2>Noor Muhammad</h2>
+						<div class="score" aria-label="72 out of 100">
+							72<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Use textarea for the reason and checkbox for terms. Add
+						a form wrapper and section dividers, and use h2 for
+						section headings.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Noor Muhammad
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>4 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>5 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>5 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>3 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>1 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>72 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Rabbis Abbas"
+					data-score="84"
+				>
+					<div class="row">
+						<h2>Rabbis Abbas</h2>
+						<div class="score" aria-label="84 out of 100">
+							84<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Most of the page is complete. Fix type=emale to
+						type=email, give both radios the same name, and add the
+						form wrapper and working link destinations.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Rabbis Abbas
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>10 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>5 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>4 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>6 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>4 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>84 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Rana Saifulllah"
+					data-score="50"
+				>
+					<div class="row">
+						<h2>Rana Saifulllah</h2>
+						<div class="score" aria-label="50 out of 100">
+							50<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Repair the opening heading / link boundary. Add real
+						radio buttons, a textarea, terms checkbox, Register
+						button and contact email link.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Rana Saifulllah
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>7 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>2 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>4 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>4 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>4 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>1 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>3 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>1 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>0 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>1 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>50 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article class="student" data-name="Raoahmed" data-score="86">
+					<div class="row">
+						<h2>Raoahmed</h2>
+						<div class="score" aria-label="86 out of 100">
+							86<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Strong list structure and most controls are present.
+						Change the address prompt to the joining question,
+						repair textarea closing syntax, and validate email.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Raoahmed
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>12 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>5 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>86 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Shayan Shehzad"
+					data-score="73"
+				>
+					<div class="row">
+						<h2>Shayan Shehzad</h2>
+						<div class="score" aria-label="73 out of 100">
+							73<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Use a checkbox for terms, a shared gender radio name and
+						email validation. Replace the address prompt, add a form
+						wrapper and tidy blank lines.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Shayan Shehzad
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>8 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>5 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>5 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>6 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>1 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>2 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>73 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Subhan Ali Shah"
+					data-score="58"
+				>
+					<div class="row">
+						<h2>Subhan Ali Shah</h2>
+						<div class="score" aria-label="58 out of 100">
+							58<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Add the terms checkbox, form wrapper and dividers.
+						Repair heading / placeholder syntax and build both lists
+						with the correct containers and li elements.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Subhan Ali Shah
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>4 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>4 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>5 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>4 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>6 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>0 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>58 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Subhan Amir"
+					data-score="77"
+				>
+					<div class="row">
+						<h2>Subhan Amir</h2>
+						<div class="score" aria-label="77 out of 100">
+							77<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Replace type=&quot;text area&quot; with textarea, use
+						the requested course options, and add one form wrapper
+						with consistent section headings.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Subhan Amir
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>5 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>5 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>5 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>8 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>3 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>4 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>77 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Syed Abdul Hadi Hussain Shah"
+					data-score="78"
+				>
+					<div class="row">
+						<h2>Syed Abdul Hadi Hussain Shah</h2>
+						<div class="score" aria-label="78 out of 100">
+							78<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Use textarea for the joining reason. Add a form wrapper,
+						dividers and consistent section headings, and finish
+						page / email link destinations.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Syed Abdul Hadi Hussain Shah
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>4 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>4 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>5 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>3 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>7 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>78 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article
+					class="student"
+					data-name="Waseem Asghar"
+					data-score="81"
+				>
+					<div class="row">
+						<h2>Waseem Asghar</h2>
+						<div class="score" aria-label="81 out of 100">
+							81<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Keep all registration controls inside the form, remove
+						the extra Gender radio, use email validation, and
+						include Graphic Designing in the course list.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Waseem Asghar
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>9 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>2 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>9 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>5 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>81 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+				<article class="student" data-name="Zunair" data-score="74">
+					<div class="row">
+						<h2>Zunair</h2>
+						<div class="score" aria-label="74 out of 100">
+							74<small>/100</small>
+						</div>
+					</div>
+					<p>
+						Add the ul wrapper around course items and use textarea
+						for the joining reason. Add a form wrapper, dividers and
+						consistent section headings.
+					</p>
+					<details>
+						<summary>View mark breakdown</summary>
+						<table>
+							<caption class="sr-only">
+								Marks for Zunair
+							</caption>
+							<thead>
+								<tr>
+									<th scope="col">Category</th>
+									<th scope="col">Marks</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th scope="row">Structure &amp; layout</th>
+									<td>4 / 12</td>
+								</tr>
+								<tr>
+									<th scope="row">Navigation links</th>
+									<td>4 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">About section</th>
+									<td>5 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Course list</th>
+									<td>8 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Application steps</th>
+									<td>10 / 10</td>
+								</tr>
+								<tr>
+									<th scope="row">Name field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Email field</th>
+									<td>7 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Gender controls</th>
+									<td>8 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Reason field</th>
+									<td>3 / 8</td>
+								</tr>
+								<tr>
+									<th scope="row">Terms checkbox</th>
+									<td>6 / 7</td>
+								</tr>
+								<tr>
+									<th scope="row">Register button</th>
+									<td>6 / 6</td>
+								</tr>
+								<tr>
+									<th scope="row">Contact section</th>
+									<td>3 / 5</td>
+								</tr>
+								<tr>
+									<th scope="row">Code formatting</th>
+									<td>3 / 5</td>
+								</tr>
+							</tbody>
+							<tfoot>
+								<tr>
+									<th scope="row">Total</th>
+									<td>74 / 100</td>
+								</tr>
+							</tfoot>
+						</table>
+					</details>
+				</article>
+			</section>
+			<p id="empty" hidden>No matching student. Try a shorter name.</p>
+			<footer>
+				Names follow submission filenames. Open “View mark breakdown” to
+				see each category. If you think a requirement was overlooked,
+				discuss it with your teacher and bring your original submission.
+			</footer>
+		</main>
+		<script>
+			const search = document.getElementById("search");
+			const sort = document.getElementById("sort");
+			const results = document.getElementById("results");
+			const students = [...results.querySelectorAll(".student")];
+			function updateResults() {
+				const query = search.value.trim().replace(/-/g, " ").toLocaleLowerCase();
+				const mode = sort.value;
+				const ordered = [...students].sort((a, b) => {
+					const nameOrder = a.dataset.name.localeCompare(
+						b.dataset.name,
+					);
+					if (mode === "high")
+						return (
+							Number(b.dataset.score) - Number(a.dataset.score) ||
+							nameOrder
+						);
+					if (mode === "low")
+						return (
+							Number(a.dataset.score) - Number(b.dataset.score) ||
+							nameOrder
+						);
+					return nameOrder;
+				});
+				let visible = 0;
+				for (const student of ordered) {
+					student.hidden = !student.dataset.name.toLocaleLowerCase().includes(query);
+					if (!student.hidden) visible++;
+					results.append(student);
+				}
+				document.getElementById("count").textContent =
+					`Showing ${visible} of ${students.length} students`;
+				document.getElementById("empty").hidden = visible > 0;
+			}
+			search.addEventListener("input", updateResults);
+			sort.addEventListener("change", updateResults);
+			document
+				.getElementById("print")
+				.addEventListener("click", () => window.print());
+		</script>
+	</body>
+</html>
